@@ -1,0 +1,128 @@
+{
+  "categories": [
+    { "id": "art", "title": "هنر" },
+    { "id": "sport", "title": "ورزش" },
+    { "id": "science", "title": "علوم" },
+    { "id": "tech", "title": "فناوری" },
+    { "id": "programming", "title": "برنامه‌نویسی" },
+    { "id": "ai", "title": "هوش مصنوعی" },
+    { "id": "religious", "title": "مذهبی" },
+    { "id": "culture", "title": "فرهنگی" },
+    { "id": "language", "title": "زبان" },
+    { "id": "music", "title": "موسیقی" },
+    { "id": "handicraft", "title": "صنایع‌دستی" },
+    { "id": "lifeskills", "title": "مهارت‌های زندگی" },
+    { "id": "other", "title": "سایر" }
+  ],
+  "classes": [
+    {
+      "id": "cls_001",
+      "title": "مقدمات برنامه‌نویسی وب",
+      "description": "آشنایی با HTML، CSS و جاوااسکریپت برای نوجوانان.",
+      "categoryId": "programming",
+      "coachId": "coach_001",
+      "coachName": "استاد رضایی",
+      "price": 850000,
+      "capacity": 20,
+      "enrolledCount": 14,
+      "status": "active",
+      "schedule": "شنبه و دوشنبه ۱۶ تا ۱۸"
+    },
+    {
+      "id": "cls_002",
+      "title": "کارگاه نقاشی و طراحی",
+      "description": "پرورش خلاقیت هنری با تکنیک‌های پایه نقاشی.",
+      "categoryId": "art",
+      "coachId": "coach_002",
+      "coachName": "استاد احمدی",
+      "price": 600000,
+      "capacity": 15,
+      "enrolledCount": 15,
+      "status": "full",
+      "schedule": "سه‌شنبه ۱۷ تا ۱۹"
+    },
+    {
+      "id": "cls_003",
+      "title": "مبانی هوش مصنوعی",
+      "description": "آشنایی عملی با ابزارهای هوش مصنوعی برای نوجوانان.",
+      "categoryId": "ai",
+      "coachId": "coach_003",
+      "coachName": "استاد پی",
+      "price": 950000,
+      "capacity": 18,
+      "enrolledCount": 9,
+      "status": "active",
+      "schedule": "پنجشنبه ۹ تا ۱۱"
+    },
+    {
+      "id": "cls_004",
+      "title": "کلاس قرآن و احکام",
+      "description": "آموزش روخوانی قرآن و احکام دینی به‌صورت کاربردی.",
+      "categoryId": "religious",
+      "coachId": "coach_004",
+      "coachName": "استاد کریمی",
+      "price": 300000,
+      "capacity": 25,
+      "enrolledCount": 11,
+      "status": "active",
+      "schedule": "جمعه ۸ تا ۱۰"
+    }
+  ],
+  "announcements": [
+    {
+      "id": "ann_001",
+      "title": "شروع ثبت‌نام ترم جدید",
+      "category": "classes",
+      "date": "1404/05/10",
+      "summary": "ثبت‌نام کلاس‌های ترم پاییز از امروز آغاز شد. برای ثبت‌نام به بخش کلاس‌ها مراجعه کنید."
+    },
+    {
+      "id": "ann_002",
+      "title": "برگزاری مسابقه نقاشی",
+      "category": "competitions",
+      "date": "1404/05/05",
+      "summary": "مسابقه نقاشی ویژه دانش‌آموزان کانون در تالار اصلی برگزار می‌شود."
+    },
+    {
+      "id": "ann_003",
+      "title": "تعطیلی روز پنجشنبه",
+      "category": "urgent",
+      "date": "1404/05/02",
+      "summary": "به دلیل برگزاری مراسم، کانون در روز پنجشنبه تعطیل است."
+    }
+  ],
+  "products": [
+    { "id": "prod_001", "title": "دست‌ساز چوبی", "studentName": "اثر کارگاه صنایع‌دستی", "price": 250000, "status": "available" },
+    { "id": "prod_002", "title": "تابلوی نقاشی رنگ‌روغن", "studentName": "اثر کارگاه نقاشی", "price": 400000, "status": "available" }
+  ],
+  "coaches": [
+    { "id": "coach_001", "name": "استاد رضایی", "specialty": "برنامه‌نویسی" },
+    { "id": "coach_002", "name": "استاد احمدی", "specialty": "هنرهای تجسمی" },
+    { "id": "coach_003", "name": "استاد پی", "specialty": "هوش مصنوعی" },
+    { "id": "coach_004", "name": "استاد کریمی", "specialty": "معارف دینی" }
+  ],
+  "grades": [
+    { "id": "preschool", "title": "پیش‌دبستان" },
+    { "id": "g1", "title": "اول ابتدایی" },
+    { "id": "g2", "title": "دوم ابتدایی" },
+    { "id": "g3", "title": "سوم ابتدایی" },
+    { "id": "g4", "title": "چهارم ابتدایی" },
+    { "id": "g5", "title": "پنجم ابتدایی" },
+    { "id": "g6", "title": "ششم ابتدایی" },
+    { "id": "g7", "title": "هفتم (متوسطه اول)" },
+    { "id": "g8", "title": "هشتم (متوسطه اول)" },
+    { "id": "g9", "title": "نهم (متوسطه اول)" },
+    { "id": "g10", "title": "دهم (متوسطه دوم)" },
+    { "id": "g11", "title": "یازدهم (متوسطه دوم)" },
+    { "id": "g12", "title": "دوازدهم (متوسطه دوم)" }
+  ],
+  "faq": [
+    { "q": "چطور در یک کلاس ثبت‌نام کنم؟", "a": "از بخش کلاس‌ها، دوره مورد نظر را انتخاب و روی ثبت‌نام بزنید. پس از تکمیل پروفایل و بارگذاری رسید، درخواست شما بررسی می‌شود." },
+    { "q": "آیا برای مشاهده گواهی نیاز به ورود دارم؟", "a": "خیر، صفحه استعلام گواهی بدون نیاز به ورود در دسترس است." }
+  ],
+  "demoUsers": {
+    "student": { "nationalId": "0010101010", "phone": "09120000001", "name": "علی محمدی", "enrolledClassIds": ["cls_001", "cls_003"] },
+    "coach": { "nationalId": "0020202020", "phone": "09120000002", "name": "استاد رضایی" },
+    "admin": { "nationalId": "0030303030", "phone": "09120000003", "name": "مدیر سیستم" }
+  }
+}

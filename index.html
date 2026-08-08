@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
+<title>سامانه بعثت</title>
+<meta name="theme-color" content="#08080a">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root{
+  --bg:#08080a; --bg2:#0d0d10; --bg3:#141417; --bg4:#1a1a1e;
+  --text:#f2f0ec; --text2:#a8a4a0; --text3:#6e6a66;
+  --accent:#1e8f74; --accent2:#146b58;
+  --accent-glow:rgba(30,143,116,0.25); --accent-soft:rgba(30,143,116,0.10);
+  --glass:rgba(255,255,255,0.035); --glass2:rgba(255,255,255,0.06);
+  --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.14);
+  --glass-bg:rgba(13,13,16,0.86); --glass-card:rgba(255,255,255,0.03); --glass-border:rgba(30,143,116,0.16);
+  --green:#3fae6a; --red:#c9564a; --orange:#d99a3f;
+  --radius-lg:22px; --radius-md:14px; --radius-sm:10px;
+  --blur:blur(18px);
+  --nav-h:60px;
+  --transition:.25s cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  font-family:'Vazirmatn',system-ui,sans-serif;
+  background:var(--bg); color:var(--text);
+  overflow:hidden; font-size:14px; line-height:1.7;
+}
+#app{
+  position:fixed; inset:0; display:flex; flex-direction:column;
+  background:
+    radial-gradient(ellipse 620px 480px at 15% -6%, var(--accent-soft), transparent 60%),
+    radial-gradient(ellipse 700px 560px at 85% 108%, var(--accent-soft), transparent 65%),
+    var(--bg);
+}
+.hidden{ display:none !important; }
+::-webkit-scrollbar{ width:0; height:0; }
+
+/* ================= LOGIN ================= */
+#loginScreen{
+  height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:24px; position:relative; z-index:5;
+}
+.login-brand{ text-align:center; margin-bottom:26px; }
+.login-brand .badge{
+  width:64px; height:64px; margin:0 auto 14px; border-radius:20px;
+  background:linear-gradient(155deg,rgba(255,255,255,0.14),rgba(255,255,255,0.02) 55%),var(--glass-card);
+  border:1px solid var(--glass-border);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 10px 26px -10px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+.login-brand .badge svg{ width:30px; height:30px; color:var(--accent); }
+.login-brand h1{
+  font-size:20px; font-weight:800; letter-spacing:0.01em;
+  background:linear-gradient(100deg,var(--text) 30%,var(--accent) 50%,var(--text) 70%);
+  background-size:220% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.login-brand p{ color:var(--text3); font-size:12px; margin-top:4px; }
+
+.login-switch{
+  display:flex; background:var(--glass-card); border:1px solid var(--border);
+  border-radius:999px; padding:4px; gap:2px; width:100%; max-width:360px; margin-bottom:20px;
+}
+.login-switch button{
+  flex:1; border:none; background:transparent; color:var(--text3);
+  padding:9px 6px; border-radius:999px; font-family:inherit; font-size:12.5px; font-weight:700;
+  cursor:pointer; transition:var(--transition);
+}
+.login-switch button.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff; box-shadow:0 4px 14px -4px var(--accent-glow);
+}
+
+.login-card{
+  width:100%; max-width:360px;
+  background:linear-gradient(155deg,rgba(255,255,255,0.06),rgba(255,255,255,0.01) 45%), var(--glass-bg);
+  border:1px solid var(--glass-border); border-radius:var(--radius-lg);
+  padding:22px 20px; backdrop-filter:var(--blur); -webkit-backdrop-filter:var(--blur);
+  box-shadow:0 20px 44px -18px rgba(0,0,0,0.6);
+}
+#loginTitle{ font-size:15px; font-weight:800; color:var(--text); margin-bottom:16px; text-align:center; }
+.field{ margin-bottom:14px; }
+.field label{ display:block; font-size:12px; color:var(--text3); margin-bottom:6px; }
+.field input{
+  width:100%; padding:12px 14px; border-radius:var(--radius-sm); border:1px solid var(--border);
+  background:var(--bg3); color:var(--text); font-family:inherit; font-size:15px;
+  transition:var(--transition); direction:ltr; text-align:left;
+}
+.field input:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+
+.btn{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; padding:13px; border:none; border-radius:var(--radius-sm);
+  font-family:inherit; font-weight:700; font-size:14px; cursor:pointer; transition:var(--transition);
+}
+.btn:active{ transform:scale(.97); }
+.btn-primary{ background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; box-shadow:0 8px 22px -8px var(--accent-glow); }
+.btn-ghost{ background:transparent; border:1px solid var(--border); color:var(--text2); margin-top:10px; }
+
+.login-error{
+  background:rgba(201,86,74,0.12); border:1px solid rgba(201,86,74,0.3); color:#e08b80;
+  border-radius:var(--radius-sm); padding:10px 12px; font-size:12.5px; margin-bottom:14px; text-align:center;
+}
+.login-success{
+  background:rgba(63,174,106,0.12); border:1px solid rgba(63,174,106,0.3); color:#7fd19f;
+  border-radius:var(--radius-sm); padding:10px 12px; font-size:12.5px; margin-bottom:14px; text-align:center;
+}
+.field-hint{ font-size:11px; color:var(--text3); margin-top:5px; }
+.field-hint.err{ color:#e08b80; }
+.field input.invalid, .field select.invalid, .field textarea.invalid{ border-color:#c9564a; }
+.link-btn{
+  display:block; width:100%; text-align:center; background:transparent; border:none;
+  color:var(--accent); font-family:inherit; font-size:12.5px; font-weight:700; cursor:pointer;
+  margin-top:12px; padding:6px;
+}
+.field select, .field textarea{
+  width:100%; padding:12px 14px; border-radius:var(--radius-sm); border:1px solid var(--border);
+  background:var(--bg3); color:var(--text); font-family:inherit; font-size:14px;
+  transition:var(--transition);
+}
+.field select{ direction:rtl; }
+.field select:focus, .field textarea:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.field textarea{ resize:vertical; min-height:64px; direction:rtl; text-align:right; }
+.field-row{ display:flex; gap:8px; }
+.field-row .field{ flex:1; margin-bottom:0; }
+
+/* ================= APP SHELL ================= */
+#appShell{ height:100%; display:flex; flex-direction:column; position:relative; z-index:1; }
+
+.page-header{
+  position:sticky; top:0; z-index:10; margin:10px 12px 12px; padding:14px 16px;
+  border-radius:var(--radius-lg);
+  background:linear-gradient(155deg,rgba(255,255,255,0.08),rgba(255,255,255,0.01) 45%),var(--glass-bg);
+  backdrop-filter:var(--blur) saturate(150%); -webkit-backdrop-filter:var(--blur) saturate(150%);
+  border:1px solid var(--glass-border);
+  box-shadow:0 1px 0 rgba(255,255,255,0.1) inset, 0 16px 34px -16px rgba(0,0,0,0.55);
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.header-user{ display:flex; align-items:center; gap:10px; }
+.header-logo-badge{
+  width:38px; height:38px; border-radius:13px; flex:none;
+  background:linear-gradient(155deg,rgba(255,255,255,0.14),rgba(255,255,255,0.02) 55%), var(--glass-card);
+  border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:center;
+  box-shadow:0 6px 16px -6px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.header-logo-badge svg{ width:19px; height:19px; color:var(--accent); }
+.header-user h1{ font-size:15px; font-weight:800; }
+.header-user span{ font-size:11px; color:var(--text3); }
+#logoutBtn.icon-btn{
+  width:36px; height:36px; border-radius:12px; border:1px solid var(--border);
+  background:var(--glass-card); color:var(--text2); display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+}
+
+.content{ flex:1; overflow-y:auto; padding:0 12px 12px; }
+.tab-page{ animation:fadeIn .3s ease; }
+@keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+.stats-row{ display:flex; gap:10px; margin-bottom:14px; }
+.stat-card{
+  flex:1; background:var(--glass-card); border:1px solid var(--border); border-radius:var(--radius-md);
+  padding:14px 10px; text-align:center;
+}
+.stat-val{ font-size:20px; font-weight:800; color:var(--accent); }
+.stat-lbl{ font-size:11px; color:var(--text3); margin-top:4px; }
+
+.sec-title{
+  font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.1em;
+  color:var(--text3); margin:18px 4px 10px; border-right:2px solid var(--accent); padding-right:8px;
+}
+.sec-title:first-child{ margin-top:4px; }
+
+.glass-card{
+  background:linear-gradient(155deg,rgba(255,255,255,0.05),rgba(255,255,255,0.01) 45%), var(--glass-card);
+  border:1px solid var(--border); border-radius:var(--radius-md);
+  padding:14px; margin-bottom:10px;
+}
+.glass-card h3{ font-size:14.5px; font-weight:700; margin:2px 0 6px; }
+.glass-card p.muted{ color:var(--text2); font-size:12.5px; }
+.card-badge{
+  display:inline-block; font-size:10.5px; font-weight:700; padding:3px 10px; border-radius:20px;
+  background:var(--accent-soft); color:var(--accent); margin-bottom:6px;
+}
+.card-meta{ font-size:11.5px; color:var(--text3); margin-top:8px; }
+.enrolled-badge{ background:rgba(63,174,106,0.14); color:var(--green); margin-right:6px; }
+
+.class-footer{ display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
+.price{ font-weight:800; color:var(--accent); font-size:13px; }
+.seat-tag{ font-size:11px; padding:3px 9px; border-radius:20px; background:var(--bg4); color:var(--text2); }
+.seat-tag.full{ background:rgba(201,86,74,0.15); color:#e08b80; }
+
+.profile-card{ text-align:center; padding:26px 16px; }
+.profile-avatar{
+  width:72px; height:72px; margin:0 auto 12px; border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800; color:#fff;
+}
+.profile-card h3{ font-size:16px; margin-bottom:4px; }
+.profile-card span{ color:var(--text3); font-size:12.5px; }
+
+/* ================= BOTTOM NAV ================= */
+.bottom-nav{
+  height:var(--nav-h); background:var(--glass-bg); backdrop-filter:var(--blur); -webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--glass-border); border-radius:22px; display:flex; align-items:center; justify-content:space-around;
+  padding:0 6px; flex-shrink:0; position:relative; margin:0 12px calc(10px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -2px 0 rgba(255,255,255,0.03) inset, 0 14px 34px -10px rgba(0,0,0,0.6);
+}
+.nav-indicator{
+  position:absolute; top:6px; height:calc(100% - 12px); border-radius:16px;
+  background:linear-gradient(160deg,var(--accent-soft),transparent 75%);
+  border:1px solid var(--glass-border); pointer-events:none; opacity:0;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1), width .4s cubic-bezier(.34,1.56,.64,1), opacity .25s ease;
+  z-index:0;
+}
+.nav-btn{
+  position:relative; z-index:1; flex:1; height:100%; border:none; background:transparent; color:var(--text3);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; cursor:pointer;
+  font-family:inherit; font-size:10.5px; font-weight:700; transition:var(--transition);
+}
+.nav-btn svg{ width:20px; height:20px; }
+.nav-btn.active{ color:var(--accent); }
+
+/* ================= بنر هشدار ================= */
+.banner{
+  display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:var(--radius-md);
+  margin-bottom:12px; font-size:12.5px; line-height:1.6;
+}
+.banner-warning{ background:rgba(217,154,63,0.12); border:1px solid rgba(217,154,63,0.3); color:#e5b878; }
+.banner svg{ flex-shrink:0; width:18px; height:18px; }
+.banner-action{
+  margin-right:auto; flex-shrink:0; background:var(--accent); color:#fff; border:none; border-radius:8px;
+  padding:6px 12px; font-family:inherit; font-size:11.5px; font-weight:700; cursor:pointer;
+}
+
+/* ================= وضعیت ثبت‌نام کلاس ================= */
+.status-badge{ display:inline-block; font-size:10.5px; font-weight:700; padding:3px 10px; border-radius:20px; margin-right:6px; }
+.status-badge.pending{ background:rgba(217,154,63,0.15); color:#e5b878; }
+.enroll-btn{
+  border:none; border-radius:var(--radius-sm); padding:8px 14px; font-family:inherit; font-size:12px;
+  font-weight:700; cursor:pointer; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff;
+}
+.enroll-btn:disabled{ background:var(--bg4); color:var(--text3); cursor:not-allowed; }
+
+/* ================= صفحه ثبت‌نام در کلاس (اورلی) ================= */
+.overlay-screen{
+  position:fixed; inset:0; z-index:30; background:var(--bg);
+  display:flex; flex-direction:column;
+}
+.overlay-header{
+  display:flex; align-items:center; justify-content:space-between; padding:16px;
+  border-bottom:1px solid var(--border);
+}
+.overlay-header h2{ font-size:15px; font-weight:800; }
+.overlay-close{
+  width:34px; height:34px; border-radius:12px; border:1px solid var(--border); background:var(--glass-card);
+  color:var(--text2); display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+.overlay-body{ flex:1; overflow-y:auto; padding:16px; }
+
+.file-drop{
+  border:1.5px dashed var(--border2); border-radius:var(--radius-md); padding:20px 12px; text-align:center;
+  cursor:pointer; color:var(--text2); font-size:12.5px; transition:var(--transition);
+}
+.file-drop:hover{ border-color:var(--accent); }
+.file-drop svg{ width:26px; height:26px; margin-bottom:8px; color:var(--text3); }
+.receipt-preview{ max-width:100%; border-radius:var(--radius-sm); margin-top:10px; border:1px solid var(--border); }
+
+.profile-form-title{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.profile-complete-badge{ font-size:10.5px; font-weight:700; padding:3px 10px; border-radius:20px; }
+.profile-complete-badge.yes{ background:rgba(63,174,106,0.14); color:var(--green); }
+.profile-complete-badge.no{ background:rgba(217,154,63,0.14); color:#e5b878; }
+
+/* ================= پنل مربی (فاز ۳) ================= */
+.mini-tabs{ display:flex; gap:6px; padding:12px 16px 0; }
+.mini-tabs button{
+  flex:1; padding:8px 6px; border-radius:10px; border:1px solid var(--border);
+  background:var(--glass-card); color:var(--text3); font-family:inherit; font-size:11.5px;
+  font-weight:700; cursor:pointer; transition:var(--transition);
+}
+.mini-tabs button.active{ background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; border-color:transparent; }
+.attend-row{
+  display:flex; align-items:center; justify-content:space-between; padding:10px 0;
+  border-bottom:1px solid var(--border); font-size:13px;
+}
+.attend-row:last-child{ border-bottom:none; }
+.attend-btns{ display:flex; gap:6px; }
+.attend-btn{
+  border:1px solid var(--border); background:var(--glass-card); color:var(--text2);
+  font-family:inherit; font-size:11px; font-weight:700; padding:6px 12px; border-radius:8px; cursor:pointer;
+}
+.attend-btn.present.active{ background:rgba(63,174,106,0.18); border-color:var(--green); color:var(--green); }
+.attend-btn.absent.active{ background:rgba(201,86,74,0.18); border-color:var(--red); color:#e08b80; }
+.cert-code{ font-size:11px; color:var(--text3); direction:ltr; display:inline-block; margin-top:4px; }
+.coach-student-row{ display:flex; align-items:center; justify-content:space-between; }
+
+/* ================= پنل مدیر (فاز ۴) ================= */
+.admin-tabs{ display:flex; gap:6px; padding:0 0 12px; overflow-x:auto; }
+.admin-tabs button{
+  flex:none; padding:8px 14px; border-radius:10px; border:1px solid var(--border);
+  background:var(--glass-card); color:var(--text3); font-family:inherit; font-size:11.5px;
+  font-weight:700; cursor:pointer; white-space:nowrap; transition:var(--transition);
+}
+.admin-tabs button.active{ background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; border-color:transparent; }
+.admin-quick-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:6px; }
+.admin-quick-btn{
+  border:1px solid var(--border); cursor:pointer; font-family:inherit; color:var(--text); text-align:right;
+  font-size:12.5px; font-weight:700; display:flex; align-items:center; justify-content:space-between; gap:6px;
+}
+.qty-badge{
+  background:var(--red); color:#fff; font-size:10px; font-weight:800; border-radius:999px;
+  padding:1px 7px; display:inline-block;
+}
+.admin-entity-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.admin-entity-info{ flex:1; min-width:0; }
+.admin-entity-actions{ display:flex; gap:6px; flex-shrink:0; }
+.admin-entity-actions .icon-btn{ width:32px; height:32px; }
+.admin-req-actions{ display:flex; gap:8px; margin-top:12px; }
+.admin-req-actions .btn{ flex:1; padding:9px; }
+
+/* ================= توست ================= */
+#toast{
+  position:fixed; bottom:calc(var(--nav-h) + 26px); left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--glass-bg); border:1px solid var(--glass-border); backdrop-filter:var(--blur);
+  color:var(--text); padding:11px 18px; border-radius:999px; font-size:12.5px; font-weight:600;
+  box-shadow:0 14px 34px -12px rgba(0,0,0,0.6); z-index:50; opacity:0; pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease; max-width:88%; text-align:center;
+}
+#toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ================= RESPONSIVE ================= */
+@media (min-width:520px){
+  #app{ max-width:480px; margin:0 auto; border-inline:1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ صفحه ورود — ۳ حالت ============ -->
+  <div id="loginScreen">
+    <div class="login-brand">
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"></path><path d="M3 12l9 4.5 9-4.5"></path><path d="M3 16.5l9 4.5 9-4.5"></path></svg>
+      </div>
+      <h1>سامانه بعثت</h1>
+      <p>کانون فرهنگی تربیتی بعثت</p>
+    </div>
+
+    <div class="login-switch">
+      <button data-mode="student" class="active">دانش‌آموز / والدین</button>
+      <button data-mode="coach">مربی</button>
+      <button data-mode="admin">مدیر</button>
+    </div>
+
+    <div class="login-card">
+      <div id="loginTitle">ورود دانش‌آموز / والدین</div>
+      <div class="login-error hidden" id="loginError"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label>کد ملی</label>
+          <input type="text" id="loginNationalId" inputmode="numeric" placeholder="۱۰ رقم" maxlength="10" required>
+        </div>
+        <div class="field">
+          <label>شماره موبایل (رمز عبور)</label>
+          <input type="tel" id="loginPhone" inputmode="numeric" placeholder="09xxxxxxxxx" required>
+        </div>
+        <button type="submit" class="btn btn-primary">ورود</button>
+      </form>
+      <button type="button" class="btn btn-ghost" id="demoFillBtn">پر کردن خودکار (نسخه نمایشی)</button>
+      <button type="button" class="link-btn hidden" id="goRegisterBtn">حساب ندارید؟ ثبت‌نام اولیه</button>
+    </div>
+  </div>
+
+  <!-- ============ صفحه ثبت‌نام اولیه ============ -->
+  <div id="registerScreen" class="hidden">
+    <div class="login-brand">
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg>
+      </div>
+      <h1>ثبت‌نام اولیه</h1>
+      <p>ساخت حساب دانش‌آموز / والدین</p>
+    </div>
+    <div class="login-card">
+      <div class="login-error hidden" id="registerError"></div>
+      <form id="registerForm" novalidate>
+        <div class="field">
+          <label>نام و نام‌خانوادگی</label>
+          <input type="text" id="regName" placeholder="مثلاً علی محمدی" required>
+          <div class="field-hint" id="regNameHint"></div>
+        </div>
+        <div class="field">
+          <label>کد ملی</label>
+          <input type="text" id="regNationalId" inputmode="numeric" placeholder="۱۰ رقم" maxlength="10" required>
+          <div class="field-hint" id="regNationalIdHint"></div>
+        </div>
+        <div class="field">
+          <label>شماره تماس (خودتان یا والدین)</label>
+          <input type="tel" id="regPhone" inputmode="numeric" placeholder="09xxxxxxxxx" maxlength="11" required>
+          <div class="field-hint" id="regPhoneHint"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">ایجاد حساب</button>
+      </form>
+      <button type="button" class="btn btn-ghost" id="backToLoginBtn">بازگشت به ورود</button>
+    </div>
+  </div>
+
+  <!-- ============ اورلی ثبت‌نام در کلاس ============ -->
+  <div id="enrollScreen" class="overlay-screen hidden">
+    <div class="overlay-header">
+      <h2>ثبت‌نام در کلاس</h2>
+      <button class="overlay-close" id="enrollCloseBtn" aria-label="بستن">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+    <div class="overlay-body" id="enrollBody"></div>
+  </div>
+
+  <!-- ============ اورلی پنل مربی (فاز ۳) ============ -->
+  <div id="coachOverlay" class="overlay-screen hidden">
+    <div class="overlay-header">
+      <h2 id="coachOverlayTitle">کلاس</h2>
+      <button class="overlay-close" id="coachOverlayCloseBtn" aria-label="بستن">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+    <div class="mini-tabs" id="coachMiniTabs">
+      <button type="button" data-sec="attendance" class="active">حضور و غیاب</button>
+      <button type="button" data-sec="announcement">اطلاعیه</button>
+      <button type="button" data-sec="certificate">صدور گواهی</button>
+    </div>
+    <div class="overlay-body" id="coachOverlayBody"></div>
+  </div>
+
+  <!-- ============ اورلی فرم افزودن/ویرایش مدیر (فاز ۴) ============ -->
+  <div id="adminFormOverlay" class="overlay-screen hidden">
+    <div class="overlay-header">
+      <h2 id="adminFormTitle">افزودن</h2>
+      <button class="overlay-close" id="adminFormCloseBtn" aria-label="بستن">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+    <div class="overlay-body" id="adminFormBody"></div>
+  </div>
+
+  <!-- ============ پوسته اصلی اپ ============ -->
+  <div id="appShell" class="hidden">
+
+    <div class="page-header">
+      <div class="header-user">
+        <div class="header-logo-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"></path><path d="M3 12l9 4.5 9-4.5"></path></svg>
+        </div>
+        <div>
+          <h1 id="sessionName">—</h1>
+          <span id="sessionRole">—</span>
+        </div>
+      </div>
+      <button class="icon-btn" id="logoutBtn" aria-label="خروج">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path></svg>
+      </button>
+    </div>
+
+    <div class="content">
+
+      <!-- ---- تب خانه ---- -->
+      <section class="tab-page" id="tab-home">
+        <div class="stats-row" id="homeStats"></div>
+        <div class="sec-title">آخرین اطلاعیه‌ها</div>
+        <div id="homeAnnouncements"></div>
+      </section>
+
+      <!-- ---- تب کلاس‌ها ---- -->
+      <section class="tab-page hidden" id="tab-classes">
+        <div class="sec-title">کلاس‌های فعال</div>
+        <div id="classesList"></div>
+      </section>
+
+      <!-- ---- تب اطلاعیه‌ها ---- -->
+      <section class="tab-page hidden" id="tab-announcements">
+        <div class="sec-title">همه اطلاعیه‌ها</div>
+        <div id="announcementsList"></div>
+      </section>
+
+      <!-- ---- تب پروفایل ---- -->
+      <section class="tab-page hidden" id="tab-profile">
+        <div class="glass-card profile-card">
+          <div class="profile-avatar" id="profileAvatar">?</div>
+          <h3 id="profileName">—</h3>
+          <span id="profileRole">—</span>
+        </div>
+
+        <div class="glass-card" data-role-only="student" id="profileFormCard">
+          <div class="profile-form-title">
+            <h3 style="margin:0;">تکمیل پروفایل</h3>
+            <span class="profile-complete-badge" id="profileCompleteBadge">—</span>
+          </div>
+          <form id="profileForm" novalidate>
+            <div class="field">
+              <label>تاریخ تولد (شمسی)</label>
+              <div class="field-row">
+                <select id="pfBirthDay"></select>
+                <select id="pfBirthMonth"></select>
+                <select id="pfBirthYear"></select>
+              </div>
+              <div class="field-hint" id="pfAgeHint"></div>
+            </div>
+            <div class="field">
+              <label>پایه تحصیلی</label>
+              <select id="pfGrade"></select>
+            </div>
+            <div class="field">
+              <label>آدرس</label>
+              <textarea id="pfAddress" placeholder="آدرس محل سکونت"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">ذخیره پروفایل</button>
+          </form>
+        </div>
+
+        <div class="sec-title" data-role-only="admin,coach">مدیریت</div>
+        <div class="glass-card" data-role-only="admin">
+          <p class="muted" style="margin-bottom:10px;">داشبورد، تأیید ثبت‌نام‌ها و مدیریت کلاس‌ها/محصولات/اطلاعیه‌ها/دسته‌بندی‌ها از تب «مدیریت» در دسترس است.</p>
+          <button type="button" class="btn btn-primary" id="goAdminTabBtn">رفتن به پنل مدیر</button>
+        </div>
+        <div class="glass-card" data-role-only="coach">
+          <p class="muted" style="margin-bottom:10px;">مدیریت کلاس‌ها، حضور و غیاب، ثبت اطلاعیه و صدور گواهی از تب «پنل من» در دسترس است.</p>
+          <button type="button" class="btn btn-primary" id="goCoachTabBtn">رفتن به پنل مربی</button>
+        </div>
+      </section>
+
+      <!-- ---- تب پنل مربی (فاز ۳) ---- -->
+      <section class="tab-page hidden" id="tab-coach" data-role-only="coach">
+        <div class="sec-title">کلاس‌های من</div>
+        <div id="coachClassesList"></div>
+        <div class="sec-title">گواهی‌های صادرشده اخیر</div>
+        <div id="coachCertList"></div>
+      </section>
+
+      <!-- ---- تب پنل مدیر (فاز ۴) ---- -->
+      <section class="tab-page hidden" id="tab-admin" data-role-only="admin">
+        <div class="admin-tabs" id="adminTabs">
+          <button type="button" data-asec="dashboard" class="active">داشبورد</button>
+          <button type="button" data-asec="requests">درخواست‌ها</button>
+          <button type="button" data-asec="classes">کلاس‌ها</button>
+          <button type="button" data-asec="products">محصولات</button>
+          <button type="button" data-asec="announcements">اطلاعیه‌ها</button>
+          <button type="button" data-asec="categories">دسته‌بندی‌ها</button>
+        </div>
+        <div id="adminSectionBody"></div>
+      </section>
+
+    </div>
+
+    <nav class="bottom-nav">
+      <div class="nav-indicator" id="navIndicator"></div>
+      <button class="nav-btn active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9"></path><path d="M5 10v10h14V10"></path></svg>
+        خانه
+      </button>
+      <button class="nav-btn" data-tab="classes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18"></path></svg>
+        کلاس‌ها
+      </button>
+      <button class="nav-btn" data-tab="announcements">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+        اطلاعیه‌ها
+      </button>
+      <button class="nav-btn" data-tab="coach" data-role-only="coach">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+        پنل من
+      </button>
+      <button class="nav-btn" data-tab="admin" data-role-only="admin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+        مدیریت
+      </button>
+      <button class="nav-btn" data-tab="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+        پروفایل
+      </button>
+    </nav>
+
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
